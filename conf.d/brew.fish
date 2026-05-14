@@ -33,3 +33,13 @@ abbr -a bsra   'brew services run --all'
 abbr -a bu     'brew update'
 abbr -a bup    'brew upgrade'
 abbr -a buz    'brew uninstall --zap'
+
+# --- Chained command functions ---
+# These combine multiple brew commands and cannot be expressed as abbreviations.
+
+function bubo;  brew update && brew outdated; end
+function bubu;  bubo && brew upgrade; end
+function bugbc; brew upgrade --greedy && brew cleanup; end
+function bubug; bubo && bugbc; end
+function bcubc; brew upgrade --cask && brew cleanup; end
+function bcubo; brew update && brew outdated --cask; end
