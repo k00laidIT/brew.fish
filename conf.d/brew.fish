@@ -88,6 +88,7 @@ function _brew_alias_hint --on-event fish_preexec
         'brew search' \
         'brew update'
 
+    # IMPORTANT: index alignment with $expansions is load-bearing — keep both lists in sync.
     set -l abbreviations \
         bih bcin bi bfu bcup bup bcl brewsp bl brh bcrin br \
         bsoffa bsoff bsona bson bsra bsr bsl bco bo bci buz \

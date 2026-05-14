@@ -2,6 +2,8 @@
 source (dirname (status --current-filename))/../conf.d/brew.fish
 
 # Spot-check that key abbrs are defined
+# Pattern: `abbr --query` is silent (no stdout) and exits 0/1.
+# `and echo ok` supplies the string that -n checks for non-empty.
 @test "abbr bi is defined" -n (abbr --query bi; and echo ok)
 
 @test "abbr bup is defined" -n (abbr --query bup; and echo ok)

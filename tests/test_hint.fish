@@ -13,6 +13,8 @@ source (dirname (status --current-filename))/../conf.d/brew.fish
 @test "hint fires for brew services stop --all" -n (set -l out (_brew_alias_hint "brew services stop --all"); string match -q "*bsoffa*" $out; and echo ok)
 
 # Hint is silent when BREW_ALIAS_HINT is set to 0
+# Note: set -g inside (...) runs in a subshell — _brew_alias_hint sees the variable
+# in that same subshell, so the opt-out check works correctly here.
 @test "hint is silent when BREW_ALIAS_HINT=0" -z (set -g BREW_ALIAS_HINT 0; set -l out (_brew_alias_hint "brew install ripgrep"); set -e BREW_ALIAS_HINT; echo $out)
 
 # No hint for a command with no matching abbreviation
